@@ -12,6 +12,7 @@ Run: python3 main.py (stdlib only, no network, deterministic output).
 """
 
 import os
+import shutil
 import sys
 
 LETTER = (
@@ -55,8 +56,6 @@ def main():
     for name in os.listdir(out_dir):
         target = os.path.join(out_dir, name)
         if os.path.isdir(target) and not os.path.islink(target):
-            import shutil
-
             shutil.rmtree(target)
         else:
             os.unlink(target)
