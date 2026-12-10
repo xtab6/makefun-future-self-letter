@@ -40,7 +40,9 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     path = os.path.join(out_dir, "entry.txt")
 
-    # Gate: 1-500 characters, not only whitespace.
+    # The gate lives here, not only on the server: a letter outside 1-500
+    # chars must fail loudly at build time instead of shipping an entry
+    # the sealed scorer would list as invalid with no rate and no prize.
     if not (MIN_CHARS <= len(LETTER) <= MAX_CHARS):
         print(
             "letter is %d chars, outside %d-%d"
